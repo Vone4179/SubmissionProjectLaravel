@@ -82,6 +82,13 @@ Route::get('/jurusan/create', [JurusanController::class, 'create'])->name('jurus
 Route::post('/jurusan', [JurusanController::class, 'store'])->name('jurusan.store');
 Route::get('/jurusan/{id}', [JurusanController::class, 'show']);
 
+
+Route::get('/jurusan/{jurusan}/edit', [JurusanController::class, 'edit'])
+    ->name('jurusan.edit');
+
+Route::put('/jurusan/{jurusan}', [JurusanController::class, 'update'])
+    ->name('jurusan.update');
+
 use App\Http\Controllers\MatakuliahController;
 
 Route::get('/matakuliah', [MatakuliahController::class, 'index'])->name('matakuliah.index');
@@ -95,3 +102,4 @@ use App\Http\Controllers\BukuController;
 Route::get('/buku', [BukuController::class, 'index'])->name('buku.index');
 Route::get('/buku/create', [BukuController::class, 'create'])->name('buku.create');
 Route::post('/buku', [BukuController::class, 'store'])->name('buku.store');
+
